@@ -38,7 +38,7 @@ error per 0.1s tick  : 0.0000000954 s
 HOURS = 100 -> 3600000 ticks -> 0.3433 s drift -> 687 m range-gate shift
 ```
 
-> **Note on GAO Appendix II (8-hour row):** In the printed GAO report (`Appendix II, p. 11`), the 8-hour row prints `.0025` seconds in the inaccuracy column—a famous typographical error for `.0275` seconds (`288,000 × 0.0000000954 ≈ 0.0275`). The adjacent range-gate column (`55 m`) was computed from the true `0.0275 s` value.
+> **Note on GAO Appendix II (8-hour row):** GAO Appendix II (p. 15) gives `.0275` s and `55` m for 8 hours, matching the code (`288,000 × 0.0000000954 ≈ 0.0275`). Skeel (SIAM News, p. 11) gives the same 0.0275.
 
 ## Why the Half-Fix Made It Worse
 
@@ -46,8 +46,9 @@ If every call site had used the same chopped `TENTH` value, subtracting two time
 
 ## Primary Sources
 
-- **U.S. General Accounting Office (GAO):** *Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia*, `GAO/IMTEC-92-26` (February 4, 1992) — pp. 3–4 (Dhahran casualties & 100-hour uptime), pp. 6–9 (Feb 11 Israeli data, Feb 16 fix release, Feb 21 vague warning, Feb 26 arrival), Appendix II pp. 10–11 (0.3433 s drift & 687 m shift table).
+- **U.S. General Accounting Office (GAO):** *Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia*, `GAO/IMTEC-92-26` (February 4, 1992) — pp. 1 and 9 (Dhahran, 28 killed, over 100 hours of uptime), p. 5 (24-bit registers, tenths-of-a-second clock), p. 7 (Feb 11 Israeli data), p. 9 (Feb 16 update, Feb 21 message, Feb 26 arrival), Appendix II p. 15 (drift and range-gate table: 0.3433 s, 687 m). Page numbers are the report's printed numbers (the PDF is a scan).
   - Product page: https://www.gao.gov/products/imtec-92-26
   - Official PDF: https://www.gao.gov/assets/imtec-92-26.pdf
 - **Robert Skeel:** *"Roundoff Error and the Patriot Missile"*, *SIAM News*, Vol. 25, No. 4, p. 11 (July 1992) — partial fix across ~6 call sites preventing error cancellation.
-  - Archive copy (Prof. Douglas Arnold, University of Minnesota): https://www-users.cse.umn.edu/~arnold/disasters/patriot.html
+  - Article PDF: https://www-users.cse.umn.edu/~arnold/disasters/Patriot-dharan-skeel-siam.pdf
+  - Summary page (Prof. Douglas Arnold, University of Minnesota): https://www-users.cse.umn.edu/~arnold/disasters/patriot.html
