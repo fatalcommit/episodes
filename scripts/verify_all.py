@@ -1,8 +1,10 @@
 """Verify every episode's bug reproduction outputs match the figures shown on screen."""
 
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -55,8 +57,41 @@ def verify_01_patriot() -> None:
     print("[PASS] 01-patriot-dhahran (patriot_clock.py, --hours 8/20, twist.py)")
 
 
+def verify_02_goto_fail() -> None:
+    """Verify Episode 02 (Apple goto fail, CVE-2014-1266)."""
+    ep_dir = ROOT / "02-apple-goto-fail"
+    cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
+    assert cc, "No C compiler (cc/clang/gcc) found on PATH"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        buggy = Path(tmp) / "goto_fail"
+        fixed = Path(tmp) / "goto_fixed"
+        run_cmd([cc, "goto_fail.c", "-o", str(buggy)], ep_dir)
+        run_cmd([cc, "-DFIXED", "goto_fail.c", "-o", str(fixed)], ep_dir)
+
+        bug_out = run_cmd([str(buggy)], ep_dir)
+        for expected in [
+            "build: Security-55471 (two goto fail)",
+            "server    signature 0x38E8BDFB -> err = 0  ACCEPTED  (signature checked: no)",
+            "attacker  signature 0x00000000 -> err = 0  ACCEPTED  (signature checked: no)",
+        ]:
+            assert expected in bug_out, f"Missing {expected!r} in buggy output:\n{bug_out}"
+        assert "REJECTED" not in bug_out
+
+        fix_out = run_cmd([str(fixed)], ep_dir)
+        for expected in [
+            "build: FIXED (one goto fail)",
+            "server    signature 0x38E8BDFB -> err = 0  ACCEPTED  (signature checked: yes)",
+            "sslRawVerify returned -9809",
+            "attacker  signature 0x00000000 -> err = -9809  REJECTED  (signature checked: yes)",
+        ]:
+            assert expected in fix_out, f"Missing {expected!r} in fixed output:\n{fix_out}"
+
+    print("[PASS] 02-apple-goto-fail (goto_fail.c buggy + -DFIXED)")
+
+
 def main() -> None:
-    checks = [verify_01_patriot]
+    checks = [verify_01_patriot, verify_02_goto_fail]
     for check in checks:
         check()
     print(f"\nAll {len(checks)} episode verification suite(s) passed.")
