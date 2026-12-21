@@ -90,8 +90,52 @@ def verify_02_goto_fail() -> None:
     print("[PASS] 02-apple-goto-fail (goto_fail.c buggy + -DFIXED)")
 
 
+def verify_03_zune() -> None:
+    """Verify Episode 03 (Zune 30 freeze, December 31, 2008)."""
+    ep_dir = ROOT / "03-zune-leap-year"
+    cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
+    assert cc, "No C compiler (cc/clang/gcc) found on PATH"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        buggy = Path(tmp) / "zune_clock"
+        fixed = Path(tmp) / "zune_fixed"
+        run_cmd([cc, "zune_clock.c", "-o", str(buggy)], ep_dir)
+        run_cmd([cc, "-DFIXED", "zune_clock.c", "-o", str(fixed)], ep_dir)
+
+        bug_out = run_cmd([str(buggy)], ep_dir)
+        for expected in [
+            "build: original loop",
+            "day 10592: Dec 30, 2008   (28 passes)",
+            "day 10593: STILL IN THE LOOP after 100000000 passes: year = 2008, days = 366",
+            "day 10594: Jan 1, 2009   (29 passes)",
+        ]:
+            assert expected in bug_out, f"Missing {expected!r} in buggy output:\n{bug_out}"
+
+        every_leap = run_cmd([str(buggy), "366", "367", "12054", "12055"], ep_dir)
+        for expected in [
+            "day 366: STILL IN THE LOOP after 100000000 passes: year = 1980, days = 366",
+            "day 367: Jan 1, 1981   (1 pass)",
+            "day 12054: STILL IN THE LOOP after 100000000 passes: year = 2012, days = 366",
+            "day 12055: Jan 1, 2013   (33 passes)",
+        ]:
+            assert expected in every_leap, f"Missing {expected!r} in leap-day output:\n{every_leap}"
+
+        fix_out = run_cmd([str(fixed), "10592", "10593", "10594", "12054"], ep_dir)
+        for expected in [
+            "build: FIXED (else break)",
+            "day 10592: Dec 30, 2008   (28 passes)",
+            "day 10593: Dec 31, 2008   (29 passes)",
+            "day 10594: Jan 1, 2009   (29 passes)",
+            "day 12054: Dec 31, 2012   (33 passes)",
+        ]:
+            assert expected in fix_out, f"Missing {expected!r} in fixed output:\n{fix_out}"
+        assert "STILL IN THE LOOP" not in fix_out
+
+    print("[PASS] 03-zune-leap-year (zune_clock.c original loop + -DFIXED)")
+
+
 def main() -> None:
-    checks = [verify_01_patriot, verify_02_goto_fail]
+    checks = [verify_01_patriot, verify_02_goto_fail, verify_03_zune]
     for check in checks:
         check()
     print(f"\nAll {len(checks)} episode verification suite(s) passed.")
