@@ -1,5 +1,7 @@
 # Episode 02 — Apple "goto fail" (CVE-2014-1266, February 2014)
 
+▶ **Watch the episode:** https://www.youtube.com/watch?v=6WFnnqWn6s4
+
 On **February 21, 2014**, Apple shipped iOS 7.0.6 and iOS 6.1.6 with a one-sentence security note: *"Secure Transport failed to validate the authenticity of the connection."* OS X followed on **February 25** with 10.9.2.
 
 The cause was one duplicated line in `SSLVerifySignedServerKeyExchange()`, the function that checks that the server really signed its key-exchange parameters during a TLS handshake (TLS 1.0–1.1 path). A second, unconditional `goto fail;` jumped over the signature check. Because the last hash update had just succeeded, `err` was still `0` at the `fail:` label, so the function reported success without verifying anything. A man-in-the-middle could present any key exchange, signed with any key or not signed at all.

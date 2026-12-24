@@ -1,5 +1,7 @@
 # Episode 03 — The Zune 30 freeze (December 31, 2008)
 
+▶ **Watch the episode:** https://www.youtube.com/watch?v=pPmchfuDbww
+
 Early on **December 31, 2008**, Microsoft's 2006 model Zune 30GB players froze on the start-up screen. Microsoft's FAQ asked and answered it the same day: *"Why did this occur at precisely 12:01 a.m. on December 31, 2008? There is a bug in the internal clock driver causing the 30GB device to improperly handle the last day of a leap year."* Zune 80, 120 and the flash models were not affected. The players came back on their own the next day.
 
 The clock counts days since January 1, 1980. To turn that count into a date, the driver subtracts one year at a time. In a leap year it only subtracts when more than 366 days are left. On the last day of a leap year exactly 366 are left: the loop keeps going (`days > 365`), but neither branch changes `days`. December 31, 2008 was the first such day the Zune 30 (launched November 14, 2006) ever saw.

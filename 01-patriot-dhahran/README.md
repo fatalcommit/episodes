@@ -1,5 +1,7 @@
 # Episode 01 — Patriot Missile Defense Failure (Dhahran, 1991)
 
+▶ **Watch the episode:** https://www.youtube.com/watch?v=tW4s3J-WGwc
+
 On **February 25, 1991**, during the Gulf War, Alpha Battery's Patriot missile defense system at Dhahran Air Base, Saudi Arabia, had been running continuously for **over 100 hours** without a reboot. At around 20:40 local time, an incoming Iraqi Scud missile struck a warehouse used as a barracks in Al Khobar, killing **28 soldiers** and wounding **99**.
 
 The radar saw the Scud—but the weapons control computer shifted its predicted search window (**range gate**) by **687 meters** due to an accumulated **0.3433-second** clock drift, concluded the initial detection was false noise, and never launched an interceptor.
