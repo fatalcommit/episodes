@@ -15,6 +15,7 @@ Every episode on [**Fatal Commit** on YouTube](https://www.youtube.com/@FatalCom
 | 01 | [Patriot Missile Defense, Dhahran (1991)](./01-patriot-dhahran/) | [Watch](https://www.youtube.com/watch?v=tW4s3J-WGwc) | 24-bit fixed-point chopping & partial fix | Python 3 | `python3 01-patriot-dhahran/patriot_clock.py` | [GAO/IMTEC-92-26](https://www.gao.gov/products/imtec-92-26) |
 | 02 | [Apple "goto fail", CVE-2014-1266 (2014)](./02-apple-goto-fail/) | [Watch](https://www.youtube.com/watch?v=6WFnnqWn6s4) | Control flow: duplicated `goto` skips signature check | C | `cc 02-apple-goto-fail/goto_fail.c -o goto_fail && ./goto_fail` | [Apple iOS 7.0.6 security content](https://support.apple.com/103608) |
 | 03 | [Zune 30 freeze, December 31, 2008](./03-zune-leap-year/) | [Watch](https://www.youtube.com/watch?v=pPmchfuDbww) | Infinite loop: leap-year boundary (day 366) never decrements | C | `cc 03-zune-leap-year/zune_clock.c -o zune_clock && ./zune_clock` | [Microsoft Zune advisory + FAQ (Dec 31, 2008)](https://learn.microsoft.com/en-us/archive/blogs/mthree/advisory-30gb-zune-issues-noted-today-related-to-time-and-the-leap-year) |
+| 04 | [Ariane 5, flight 501 (1996)](./04-ariane-501/) | Coming soon | Overflow: 64-bit float stored in 16 bits, error code read as data | Python 3 | `python3 04-ariane-501/ariane_501.py` | [Inquiry Board report](https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf) |
 
 ## Verify All Episodes Locally
 

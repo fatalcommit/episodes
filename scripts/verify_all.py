@@ -134,8 +134,36 @@ def verify_03_zune() -> None:
     print("[PASS] 03-zune-leap-year (zune_clock.c original loop + -DFIXED)")
 
 
+def verify_04_ariane() -> None:
+    """Verify Episode 04 (Ariane 5 flight 501, June 4, 1996)."""
+    ep_dir = ROOT / "04-ariane-501"
+    script = [sys.executable, "ariane_501.py"]
+
+    flown = run_cmd(script, ep_dir)
+    for expected in [
+        "  36.70 s  backup: 32,787 does not fit in 16 bits (int too big to convert): OFF",
+        "  36.75 s  active: 32,787 does not fit in 16 bits (int too big to convert): OFF",
+        "flight computer reads b'ER' as an angle: 97.5 degrees off course",
+        "the timer had 10.2 s left",
+    ]:
+        assert expected in flown, f"Missing {expected!r} in ariane_501.py output:\n{flown}"
+    readme = (ep_dir / "README.md").read_text(encoding="utf-8")
+    assert flown.strip() in readme, "README's expected output differs from ariane_501.py"
+
+    for args, expected in [
+        (["--rocket", "4"], "largest number 11,894, both computers running"),
+        (["--fix", "protect"], "largest number 59,472, both computers running"),
+        (["--fix", "switch-off"], "alignment has no job left: switched off"),
+    ]:
+        out = run_cmd(script + args, ep_dir)
+        assert expected in out, f"Missing {expected!r} in {args} output:\n{out}"
+        assert ": OFF" not in out, f"A computer shut down with {args}:\n{out}"
+
+    print("[PASS] 04-ariane-501 (as flown, --rocket 4, --fix protect, --fix switch-off)")
+
+
 def main() -> None:
-    checks = [verify_01_patriot, verify_02_goto_fail, verify_03_zune]
+    checks = [verify_01_patriot, verify_02_goto_fail, verify_03_zune, verify_04_ariane]
     for check in checks:
         check()
     print(f"\nAll {len(checks)} episode verification suite(s) passed.")
